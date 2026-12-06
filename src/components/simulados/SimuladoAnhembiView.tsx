@@ -271,6 +271,15 @@ export default function SimuladoAnhembiView({
                         : "bg-white border-gray-100 hover:bg-gray-50 hover:border-gray-200"
                     )}
                   >
+                    {/* Left Slot: 'Escolhida' pill when selected */}
+                    <div className="w-[74px] shrink-0 flex items-center justify-end pt-1">
+                      {isSelected && (
+                        <span className="bg-[#4B5563] text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-2xs">
+                          Escolhida
+                        </span>
+                      )}
+                    </div>
+
                     {/* Letter box (A, B, C...) */}
                     <div
                       className={cn(
@@ -287,13 +296,6 @@ export default function SimuladoAnhembiView({
                     <div className="flex-1 text-[15px] sm:text-base text-gray-800 pt-1 leading-relaxed text-left">
                       {opt.text}
                     </div>
-
-                    {/* Right Slot: 'Escolhida' pill when selected */}
-                    {isSelected && (
-                      <span className="bg-[#4B5563] text-white text-xs font-bold px-3 py-1 rounded-md shadow-2xs shrink-0 self-center">
-                        Escolhida
-                      </span>
-                    )}
                   </div>
                 );
               })}
