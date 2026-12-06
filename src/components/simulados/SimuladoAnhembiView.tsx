@@ -187,22 +187,22 @@ export default function SimuladoAnhembiView({
   }, [answers, simulado.questions]);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-100 dark:bg-[#0B0D13] p-2 sm:p-5 md:p-6 flex justify-center items-start select-none animate-in fade-in duration-150">
-      <div className="w-full max-w-5xl flex flex-col min-h-[calc(100vh-2.5rem)] sm:min-h-[calc(100vh-3rem)] bg-white text-gray-900 font-sans rounded-3xl shadow-2xl border border-gray-200 dark:border-[#2a2d3a] overflow-hidden text-left my-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-100 dark:bg-[#0B0D13] p-3 sm:p-5 md:p-6 flex justify-center items-center select-none animate-in fade-in duration-150">
+      <div className="w-full max-w-[920px] flex flex-col bg-white text-gray-900 font-sans rounded-3xl shadow-2xl border border-gray-200 dark:border-[#2a2d3a] overflow-hidden text-left my-auto">
         {/* 1. TOP HEADER */}
-        <header className="bg-white border-b border-gray-200 px-6 sm:px-8 py-3.5 flex items-center justify-between shrink-0 z-10">
+        <header className="bg-white border-b border-gray-200 px-5 sm:px-8 py-3 flex items-center justify-between shrink-0 z-10">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onExit}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs transition-colors cursor-pointer shadow-2xs shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs transition-colors cursor-pointer shadow-2xs shrink-0"
               title="Sair do simulado e voltar à lista"
             >
-              <ArrowLeft size={15} />
+              <ArrowLeft size={14} />
               <span>Sair da Prova</span>
             </button>
             <div className="flex items-center gap-2 min-w-0">
-              <span className="bg-[#0052CC] text-white font-black text-xs px-2.5 py-0.5 rounded tracking-wider shrink-0 shadow-xs">
+              <span className="bg-[#0052CC] text-white font-black text-[11px] px-2.5 py-0.5 rounded tracking-wider shrink-0 shadow-xs">
                 ANHEMBI
               </span>
               <h1 className="text-xs sm:text-sm font-bold text-gray-800 truncate" title={simulado.title}>
@@ -218,31 +218,31 @@ export default function SimuladoAnhembiView({
           </div>
         </header>
 
-        {/* 2. MAIN QUESTION CONTENT (SUPERIOR COM ESPAÇAMENTO FLEXÍVEL) */}
-        <div className="flex-1 flex flex-col justify-start p-6 sm:p-8 md:p-10 space-y-6 text-left overflow-y-auto">
+        {/* 2. MAIN QUESTION CONTENT (PROPORÇÃO COMPACTA E EQUILIBRADA) */}
+        <div className="flex flex-col justify-start px-5 sm:px-8 py-5 sm:py-6 space-y-4 text-left">
           {/* Question Title & Subject */}
-          <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-            <span className="text-base sm:text-xl font-bold text-gray-900">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+            <span className="text-base sm:text-lg font-bold text-gray-900">
               Questão {currentQuestion.number || currentIdx + 1}
             </span>
-            <span className="text-xs sm:text-sm text-gray-500 font-medium bg-gray-100 px-3 py-0.5 rounded-full">
+            <span className="text-xs text-gray-500 font-medium bg-gray-100 px-3 py-0.5 rounded-full">
               {simulado.subject || "Conhecimentos Específicos"}
             </span>
           </div>
 
           {/* Statement Text */}
-          <p className="text-sm sm:text-base text-gray-800 leading-relaxed font-normal whitespace-pre-wrap text-left">
+          <p className="text-sm sm:text-[15px] text-gray-800 leading-relaxed font-normal whitespace-pre-wrap text-left">
             {currentQuestion.text}
           </p>
 
           {/* Histological Slide / Tissue Image */}
           {currentQuestion.imageUrl && (
-            <div className="my-2.5 text-left">
+            <div className="my-2 text-left">
               <div className="inline-block relative rounded-xl overflow-hidden border border-gray-200 shadow-xs bg-black/5 max-w-2xl">
                 <img
                   src={currentQuestion.imageUrl}
                   alt={currentQuestion.imageCaption || "Lâmina Histológica"}
-                  className="max-h-80 w-auto object-contain rounded-xl"
+                  className="max-h-72 w-auto object-contain rounded-xl"
                 />
                 {currentQuestion.imageCaption && (
                   <div className="p-2 text-xs text-gray-600 bg-white/95 border-t border-gray-100 font-medium">
@@ -255,7 +255,7 @@ export default function SimuladoAnhembiView({
 
           {/* Alternatives */}
           {currentQuestion.type === "multiple_choice" && (
-            <div className="space-y-2.5 pt-1 text-left">
+            <div className="space-y-1.5 pt-0.5 text-left">
               {(currentQuestion.options || []).map((opt, optIdx) => {
                 const isSelected = selectedAnswer.toLowerCase() === opt.id.toLowerCase();
                 const letter = String.fromCharCode(65 + optIdx);
@@ -265,25 +265,16 @@ export default function SimuladoAnhembiView({
                     key={opt.id}
                     onClick={() => handleSelectOption(opt.id)}
                     className={cn(
-                      "flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer text-left",
+                      "flex items-start gap-3 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left",
                       isSelected
                         ? "bg-[#EFEFEF] border-gray-400 shadow-2xs"
-                        : "bg-white border-transparent hover:bg-gray-50"
+                        : "bg-white border-gray-100 hover:bg-gray-50 hover:border-gray-200"
                     )}
                   >
-                    {/* Left Slot: 'Escolhida' pill when selected */}
-                    <div className="w-16 shrink-0 flex items-center justify-end pt-0.5">
-                      {isSelected && (
-                        <span className="bg-[#4B5563] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-2xs">
-                          Escolhida
-                        </span>
-                      )}
-                    </div>
-
                     {/* Letter box (A, B, C...) */}
                     <div
                       className={cn(
-                        "w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 transition-colors",
+                        "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-colors mt-0.5",
                         isSelected
                           ? "bg-[#4B5563] text-white"
                           : "border border-gray-300 text-gray-700 bg-white"
@@ -293,9 +284,16 @@ export default function SimuladoAnhembiView({
                     </div>
 
                     {/* Alternative Text */}
-                    <div className="flex-1 text-xs sm:text-sm text-gray-800 pt-0.5 leading-snug text-left">
+                    <div className="flex-1 text-xs sm:text-[13.5px] text-gray-800 pt-0.5 leading-snug text-left">
                       {opt.text}
                     </div>
+
+                    {/* Right Slot: 'Escolhida' pill when selected */}
+                    {isSelected && (
+                      <span className="bg-[#4B5563] text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-2xs shrink-0 self-center">
+                        Escolhida
+                      </span>
+                    )}
                   </div>
                 );
               })}
@@ -304,7 +302,7 @@ export default function SimuladoAnhembiView({
 
           {/* Essay Question */}
           {currentQuestion.type === "essay" && (
-            <div className="space-y-2.5 pt-1 text-left">
+            <div className="space-y-2 pt-0.5 text-left">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-lg border border-purple-200 inline-flex">
                 <PenTool size={13} />
                 <span>Questão Dissertativa</span>
@@ -321,11 +319,11 @@ export default function SimuladoAnhembiView({
           )}
         </div>
 
-        {/* 3. GABARITO GERAL (TABELA COMPACTA FIXA NA PARTE INFERIOR) */}
-        <div className="mt-auto border-t border-gray-200 bg-[#FAFAFA] px-4 sm:px-6 py-2.5 shrink-0">
-          <div className="w-full space-y-1.5">
+        {/* 3. GABARITO GERAL (LOGO ABAIXO DAS ALTERNATIVAS, SEM ESPAÇO VAZIO) */}
+        <div className="border-t border-gray-200 bg-[#FAFAFA] px-5 sm:px-8 py-3 shrink-0">
+          <div className="w-full space-y-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-gray-700">
-              <span className="leading-snug text-xs sm:text-[13px]">
+              <span className="leading-snug text-xs">
                 Confira todas as suas respostas antes de concluir a prova. As marcadas em{" "}
                 <strong className="text-red-600 font-bold">vermelho</strong> estão com a resposta em branco.
               </span>
@@ -334,8 +332,8 @@ export default function SimuladoAnhembiView({
               </span>
             </div>
 
-            <div className="overflow-x-auto pt-0.5">
-              <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-14 gap-1.5 sm:gap-2 min-w-[320px]">
+            <div className="overflow-x-auto">
+              <div className="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-14 gap-1.5 min-w-[320px]">
                 {simulado.questions.map((q, idx) => {
                   const studentAns = answers[idx]?.trim() || "";
                   const isAnswered = studentAns.length > 0;
@@ -352,7 +350,7 @@ export default function SimuladoAnhembiView({
                       type="button"
                       onClick={() => setCurrentIdx(idx)}
                       className={cn(
-                        "h-7 sm:h-8 min-w-[32px] sm:min-w-[36px] rounded-lg border flex items-center justify-center font-bold text-[11px] sm:text-xs transition-all cursor-pointer shadow-2xs",
+                        "h-7 min-w-[32px] rounded-lg border flex items-center justify-center font-bold text-[11px] transition-all cursor-pointer shadow-2xs",
                         !isAnswered
                           ? "bg-[#D9534F] text-white border-red-600 hover:brightness-110 active:scale-95"
                           : isCurrent
@@ -376,19 +374,19 @@ export default function SimuladoAnhembiView({
           </div>
         </div>
 
-        {/* 4. BOTTOM ACTION FOOTER */}
-        <footer className="border-t border-gray-200 bg-white px-6 sm:px-8 py-3.5 flex items-center justify-between gap-3 shrink-0 z-10 shadow-xs">
+        {/* 4. BOTTOM ACTION FOOTER (PRÓXIMO AO GABARITO E ÀS QUESTÕES) */}
+        <footer className="border-t border-gray-200 bg-white px-5 sm:px-8 py-3 flex items-center justify-between gap-3 shrink-0 z-10">
           <button
             type="button"
             onClick={handlePrev}
             disabled={currentIdx === 0}
-            className="bg-[#C4D72F] hover:bg-[#B3C527] text-gray-900 font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer"
+            className="bg-[#C4D72F] hover:bg-[#B3C527] text-gray-900 font-black px-5 py-2 rounded-xl text-xs sm:text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer"
           >
             Anterior
           </button>
 
-          <div className="bg-[#374151] text-white font-mono font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs tracking-wider flex items-center gap-2">
-            <Clock className="w-4 h-4 text-gray-300" />
+          <div className="bg-[#374151] text-white font-mono font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl shadow-xs tracking-wider flex items-center gap-2">
+            <Clock className="w-3.5 h-3.5 text-gray-300" />
             <span>{formatTimer(secondsRemaining)}</span>
           </div>
 
@@ -398,14 +396,14 @@ export default function SimuladoAnhembiView({
                 <button
                   type="button"
                   onClick={() => setIsConfirmModalOpen(true)}
-                  className="hidden sm:inline-block text-xs font-semibold text-gray-500 hover:text-blue-600 px-3 py-2 transition-colors cursor-pointer"
+                  className="hidden sm:inline-block text-xs font-semibold text-gray-500 hover:text-blue-600 px-3 py-1.5 transition-colors cursor-pointer"
                 >
                   Entregar
                 </button>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-black px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-black px-5 py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Próxima</span>
                   <ArrowRight className="w-4 h-4" />
@@ -415,7 +413,7 @@ export default function SimuladoAnhembiView({
               <button
                 type="button"
                 onClick={() => setIsConfirmModalOpen(true)}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-black px-7 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-black px-6 py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
               >
                 Concluir a prova
               </button>
