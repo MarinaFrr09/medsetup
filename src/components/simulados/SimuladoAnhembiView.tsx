@@ -333,7 +333,7 @@ export default function SimuladoAnhembiView({
             </div>
 
             <div className="overflow-x-auto">
-              <div className="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-15 lg:grid-cols-20 gap-1.5 sm:gap-2 min-w-[320px]">
+              <div className="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5 sm:gap-2 min-w-[320px]">
                 {simulado.questions.map((q, idx) => {
                   const studentAns = answers[idx]?.trim() || "";
                   const isAnswered = studentAns.length > 0;
