@@ -333,7 +333,7 @@ export default function SimuladoAnhembiView({
             </div>
 
             <div className="overflow-x-auto">
-              <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 sm:gap-2.5 min-w-[320px]">
+              <div className="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 lg:grid-cols-14 gap-1.5 sm:gap-2 min-w-[320px]">
                 {simulado.questions.map((q, idx) => {
                   const studentAns = answers[idx]?.trim() || "";
                   const isAnswered = studentAns.length > 0;
@@ -350,7 +350,7 @@ export default function SimuladoAnhembiView({
                       type="button"
                       onClick={() => setCurrentIdx(idx)}
                       className={cn(
-                        "h-10 sm:h-11 rounded-xl border flex items-center justify-center font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs",
+                        "h-8 sm:h-9 rounded-lg border flex items-center justify-center font-bold text-xs transition-all cursor-pointer shadow-2xs",
                         !isAnswered
                           ? "bg-[#D9534F] text-white border-red-600 hover:brightness-110 active:scale-95"
                           : isCurrent
